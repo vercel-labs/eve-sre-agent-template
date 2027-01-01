@@ -82,27 +82,30 @@ function channelWatchAuthor(
 
 const investigationRenderer = defineSlackRenderer({
   events: {
-    async "content.completed"(event, { channel }, next) {
+    async "content.completed"(event, ctx, next) {
       const { data } = event;
-      const turnId = event.scope?.turnId;
+      const { channel } = ctx;
       if (
         data.kind !== "text" ||
         data.phase !== "reply" ||
-        typeof data.value !== "string" ||
-        !data.value ||
-        !turnId
+        typeof data.value !== "string"
       ) {
         await next();
         return;
       }
 
+      const turnId = event.scope?.turnId;
+      if (!turnId) {
+        await next();
+        return;
+      }
       const evidence = getInvestigationEvidence(turnId);
       if (evidence.length === 0) {
         await next();
         return;
       }
 
-      // eve's final-reply wrapper handles delivery failures.
+      // Let eve's final-reply wrapper record failures and send its delivery notice.
       await channel.thread.post(
         buildInvestigationResultMessage(data.value, evidence)
       );
