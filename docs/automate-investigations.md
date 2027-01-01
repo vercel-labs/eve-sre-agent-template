@@ -9,7 +9,7 @@ Confirm that Slack replies work before you enable automation. The bot must alrea
 
 ## Set the shared secret
 
-Create a long random secret before you store it. Use at least 32 bytes of entropy. Node 24 is already required for this project, so a portable generator is:
+Create a long random secret before you store it. Use at least 32 bytes of entropy. Node 26 is already required for this project, so a portable generator is:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
@@ -52,12 +52,12 @@ curl --request POST "https://<your-deployment-hostname>/v1/investigate" \
   }'
 ```
 
-| Field | Required | Purpose |
-| --- | --- | --- |
-| `title` | Yes | Investigation label shown in Slack. |
-| `slackChannel` | Yes | Target Slack channel ID. |
-| `description` | No | Summary of the issue to investigate. |
-| `metadata` | No | Context from the caller, such as alert, incident, service, or time-window data. |
+| Field          | Required | Purpose                                                                         |
+| -------------- | -------- | ------------------------------------------------------------------------------- |
+| `title`        | Yes      | Investigation label shown in Slack.                                             |
+| `slackChannel` | Yes      | Target Slack channel ID.                                                        |
+| `description`  | No       | Summary of the issue to investigate.                                            |
+| `metadata`     | No       | Context from the caller, such as alert, incident, service, or time-window data. |
 
 A `202 Accepted` response confirms authentication, body validation, and background scheduling. Confirm the investigation thread in Slack separately.
 

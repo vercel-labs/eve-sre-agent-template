@@ -11,7 +11,7 @@ import { getCustomSkillStore } from "#lib/skills/store.ts";
 export default defineDynamic((ctx) =>
   resolveCustomSkills(ctx.session.auth.current, {
     list(auth, scope) {
-      // Memoize the stored records, not the branded skill definitions.
+      // Persist records, not branded definitions; failed scopes must remain retryable.
       return ctx.memo(
         [
           ctx.turn?.id ?? null,
